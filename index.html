@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PixelWondersHub – المنتجات الرقمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #0a0a0f;
+      color: #f0f0f0;
+      overflow-x: hidden;
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a0533 40%, #0d1a33 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%);
+      top: -150px; left: 50%;
+      transform: translateX(-50%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+      50%      { transform: translateX(-50%) scale(1.2); opacity: 1; }
+    }
+
+    .stars {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 15%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 75%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 40%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 85%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 90%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 35%, #fff 0%, transparent 100%);
+      opacity: 0.5;
+    }
+
+    .hero-badge {
+      position: relative;
+      background: rgba(139,92,246,0.2);
+      border: 1px solid rgba(139,92,246,0.5);
+      border-radius: 50px;
+      padding: 8px 24px;
+      font-size: 0.9rem;
+      color: #c4b5fd;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    .hero-logo {
+      position: relative;
+      font-size: 3.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #a78bfa, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      font-size: 1.3rem;
+      color: #94a3b8;
+      max-width: 600px;
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta-group {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(124,58,237,0.5);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 50px rgba(124,58,237,0.8);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 2px solid rgba(139,92,246,0.6);
+      color: #c4b5fd;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(139,92,246,0.15);
+      transform: translateY(-3px);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 0.8rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    .scroll-indicator::after {
+      content: '↓';
+      font-size: 1.4rem;
+      color: #7c3aed;
+    }
+
+    /* ====== STATS BAR ====== */
+    .stats-bar {
+      background: linear-gradient(90deg, #1a1a2e, #16213e, #1a1a2e);
+      border-top: 1px solid rgba(139,92,246,0.2);
+      border-bottom: 1px solid rgba(139,92,246,0.2);
+      padding: 28px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 2rem; font-weight: 900; color: #a78bfa; }
+    .stat-label  { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+
+    /* ====== SECTION TITLE ====== */
+    .section-title {
+      text-align: center;
+      padding: 70px 20px 40px;
+    }
+    .section-title .tag {
+      display: inline-block;
+      background: rgba(56,189,248,0.15);
+      border: 1px solid rgba(56,189,248,0.4);
+      color: #38bdf8;
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    .section-title h2 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f8fafc, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-title p {
+      color: #64748b;
+      max-width: 500px;
+      margin: 12px auto 0;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ====== PRODUCTS GRID ====== */
+    .products-section {
+      background: #0a0a0f;
+      padding: 0 20px 80px;
+    }
+    .products-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #111120, #1a1a2e);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(139,92,246,0.4);
+      box-shadow: 0 20px 60px rgba(124,58,237,0.2);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+    .card-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.4);
+      color: #4ade80;
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .card-badge.hot {
+      background: rgba(239,68,68,0.15);
+      border-color: rgba(239,68,68,0.4);
+      color: #f87171;
+    }
+    .card-badge.new {
+      background: rgba(56,189,248,0.15);
+      border-color: rgba(56,189,248,0.4);
+      color: #38bdf8;
+    }
+
+    .product-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .product-card p {
+      font-size: 0.92rem;
+      color: #64748b;
+      line-height: 1.8;
+      flex-grow: 1;
+      margin-bottom: 24px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #a78bfa;
+    }
+    .price span {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 400;
+    }
+
+    .btn-card {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .btn-card:hover {
+      box-shadow: 0 0 20px rgba(124,58,237,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* ====== FEATURED – Wide Card ====== */
+    .product-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #1a0533, #0d1a33);
+      border-color: rgba(139,92,246,0.3);
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+    }
+    @media (max-width: 720px) {
+      .product-card.featured {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+    }
+    .featured-info { flex: 1; }
+    .featured-visual {
+      flex-shrink: 0;
+      width: 160px; height: 160px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    /* ====== BENEFITS SECTION ====== */
+    .benefits-section {
+      background: linear-gradient(135deg, #0d0d1a, #1a0533);
+      padding: 80px 20px;
+    }
+    .benefits-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .benefit-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+      transition: transform 0.3s;
+    }
+    .benefit-item:hover { transform: translateY(-5px); }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .benefit-item h4 { font-size: 1rem; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; }
+    .benefit-item p  { font-size: 0.85rem; color: #64748b; line-height: 1.7; }
+
+    /* ====== FINAL CTA ====== */
+    .final-cta {
+      padding: 100px 20px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1a0533 0%, #0a0a0f 70%);
+    }
+    .final-cta h2 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a78bfa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 18px;
+    }
+    .final-cta p {
+      color: #64748b;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.9;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #070710;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      padding: 30px 20px;
+      color: #334155;
+      font-size: 0.85rem;
+    }
+    footer a { color: #7c3aed; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="stars"></div>
+  <div class="hero-badge">✨ المنتجات الرقمية الاحترافية</div>
+  <h1 class="hero-logo">PixelWondersHub</h1>
+  <p class="hero-subtitle">
+    حوّل حياتك بأدوات رقمية مصممة بعناية —<br/>
+    من إتقان الذات إلى إطلاق مشروعك التجاري
+  </p>
+  <div class="hero-cta-group">
+    <a href="https://www.etsy.com/shop/pixelwondershub" target="_blank" class="btn-primary">
+      🛒 تسوق الآن على Etsy
+    </a>
+    <a href="#products" class="btn-secondary">
+      👁️ استعرض المنتجات
+    </a>
+  </div>
+  <div class="scroll-indicator">اكتشف المزيد</div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">منتجات رقمية</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">PDF</div>
+    <div class="stat-label">تنزيل فوري</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">ضمان الجودة</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">قيمة دائمة</div>
+  </div>
+</div>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products-section" id="products">
+  <div class="section-title">
+    <div class="tag">📦 مجموعة المنتجات</div>
+    <h2>اختر ما يناسب رحلتك</h2>
+    <p>كل منتج مصمم ليُحدث فرقاً حقيقياً في حياتك أو مشروعك</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- FEATURED -->
+    <div class="product-card featured">
+      <div class="featured-visual">🚀</div>
+      <div class="featured-info">
+        <div class="card-badge hot">🔥 الأكثر مبيعاً</div>
+        <h3 style="margin-top:12px;">استراتيجية إطلاق التجارة الإلكترونية</h3>
+        <p>
+          الدليل الشامل الذي يحتاجه كل رائد أعمال رقمي — خطوة بخطوة لبناء متجرك وتحقيق أول مبيعاتك بسرعة ودقة.
+        </p>
+        <div class="card-footer">
+          <div class="price">$37.24 <span>/ دفعة واحدة</span></div>
+          <a href="https://www.etsy.com/listing/search?q=E-commerce+launch+strategy&shop_name=pixelwondershub" target="_blank" class="btn-card">احصل عليه الآن →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+      <div class="card-badge new">✨ جديد</div>
+      <div class="card-icon">🧠</div>
+      <h3>إتقان الذات الكمومي</h3>
+      <p>
+        برنامج تحويلي لبناء عقلية الفائزين — يجمع علم الأعصاب والتنمية الشخصية في تجربة واحدة مكثفة.
+      </p>
+      <div class="card-footer">
+        <div class="price">$14.89</div>
+        <a href="https://www.etsy.com/search?q=Quantum+Self+Mastery&shop_name=pixelwondershub" target="_blank" class="btn-card">اكتشفه →</a>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="card-badge">💛 مميز</div>
+      <div class="card-icon">✨</div>
+      <h3>66 تعويذة للحياة المباركة</h3>
+      <p>
+        66 ممارسة روحية وفكرية يومية تُعيد توازنك الداخلي وتجذب الوفرة والسعادة إلى حياتك.
+      </p>
+      <div class="card-footer">
+        <div class="price">$7.45</div>
+        <a href="https://www.etsy.com/listing/4456041382/66-spells-of-the-blessed-life" target="_blank" class="btn-card">اشترِه الآن →</a>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="card-badge">⭐ مختار</div>
+      <div class="card-icon">🌟</div>
+      <h3>السنوات السبع الذهبية</h3>
+      <p>
+        خارطة طريق استراتيجية لبناء ثروتك وتحقيق أهدافك خلال سبع سنوات — مدعوم بتقنيات التخطيط الذكي.
+      </p>
+      <div class="card-footer">
+        <div class="price">$14.89</div>
+        <a href="https://www.etsy.com/search?q=The+Golden+Seven+Years&shop_name=pixelwondershub" target="_blank" class="btn-card">اطلبه الآن →</a>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="product-card">
+      <div class="card-badge new">📚 كتاب</div>
+      <div class="card-icon">💼</div>
+      <h3>التطوير الشخصي والمهني</h3>
+      <p>
+        دليلك المتكامل للإنتاجية وإدارة التوتر وتعزيز الثقة بالنفس والتأمل — أربعة محاور في كتاب واحد.
+      </p>
+      <div class="card-footer">
+        <div class="price">$31.03</div>
+        <a href="https://www.etsy.com/listing/4453656912" target="_blank" class="btn-card">تصفح →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="benefits-section">
+  <div class="section-title">
+    <div class="tag" style="border-color:rgba(244,114,182,0.4);color:#f472b6;background:rgba(244,114,182,0.1);">💎 لماذا PixelWondersHub؟</div>
+    <h2>قيمة حقيقية، نتائج ملموسة</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <div class="benefit-icon">⚡</div>
+      <h4>تسليم فوري</h4>
+      <p>احصل على ملفاتك فور إتمام الشراء — بدون انتظار</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🌍</div>
+      <h4>متاح عالمياً</h4>
+      <p>ملفات PDF احترافية تعمل على أي جهاز في أي مكان</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">💰</div>
+      <h4>أسعار ذكية</h4>
+      <p>محتوى عالي الجودة بأسعار تنافسية تناسب الجميع</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🔒</div>
+      <h4>دفع آمن</h4>
+      <p>معاملات مؤمّنة عبر منصة Etsy الموثوقة عالمياً</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <h2>ابدأ رحلتك اليوم 🚀</h2>
+  <p>كل منتج هو استثمار في نسختك الأفضل — لا تنتظر الوقت المثالي</p>
+  <a href="https://www.etsy.com/shop/pixelwondershub" target="_blank" class="btn-primary" style="font-size:1.2rem;padding:18px 48px;">
+    🛒 زيارة المتجر على Etsy
+  </a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p>© 2026 <strong>PixelWondersHub</strong> — صُنع بـ ❤️ في Ravenna, Italy &nbsp;|&nbsp;
+  <a href="https://www.etsy.com/shop/pixelwondershub" target="_blank">Etsy Shop</a></p>
+</footer>
+
+</body>
+</html>
